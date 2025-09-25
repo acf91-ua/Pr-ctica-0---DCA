@@ -2,10 +2,15 @@
 #include <MainGameState.hpp>
 #include <memory>
 #include <chrono>
+#include <raylib.h>
+#include <raymath.h>
+#include <rlgl.h>
 
 int main()
 { 
     float delta_time = 0.0f;
+
+    InitWindow(288, 512, "Flappy Bird DCA");
 
     StateMachine state_machine = StateMachine();
     state_machine.add_state(std::make_unique<MainGameState>(), false);
