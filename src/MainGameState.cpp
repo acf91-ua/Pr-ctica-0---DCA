@@ -10,17 +10,28 @@ MainGameState::MainGameState()
 
 void MainGameState::init()
 {
-
+    player.x = 200.0f;
+    player.y = 200.0f;
+    player.vy = 0.0f;
 }
 
 void MainGameState::handleInput()
 {
-
+    if (IsKeyPressed(KEY_SPACE)) {
+        player.vy = -300.0f;  // impulso hacia arriba
+    }
 }
 
 void MainGameState::update(float deltaTime)
 {
+    // EJ 1 aplicar gravedad
+    player.vy += gravity * deltaTime;
 
+    // EJ 1 actualizar posición
+    player.y += player.vy * deltaTime;
+
+    if(player.y > 512) player.y = 512;
+    if(player.y < 0) player.y = 0;
 }
 
 void MainGameState::render()
@@ -28,5 +39,7 @@ void MainGameState::render()
     BeginDrawing();
     ClearBackground(RAYWHITE);
     DrawText("Bienvenido a Flappy Bird DCA", 20, 200, 20, BLACK);
+    // EJ 1 dibujar pájaro
+    DrawCircle((int)player.x, (int)player.y, 17, RED);
     EndDrawing();
 }

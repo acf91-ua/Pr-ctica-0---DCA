@@ -1,8 +1,18 @@
 #pragma once
 #include <GameState.hpp>
 
+struct Bird {
+    float x;
+    float y;
+    float vy;
+};
+
 class MainGameState : public GameState
 {
+    private:
+        Bird player;
+        const float gravity = 500.0f;
+
     public:
         MainGameState();
         ~MainGameState() = default;
