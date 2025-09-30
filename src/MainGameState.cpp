@@ -38,8 +38,9 @@ void MainGameState::render()
 {
     BeginDrawing();
     ClearBackground(RAYWHITE);
-    DrawText("Bienvenido a Flappy Bird DCA", 20, 200, 20, BLACK);
+    DrawText("Bienvenido a Flappy Bird", 20, 20, 20, BLACK);
+    DrawText("     DCA    ", 80, 40, 20, BLACK);
     // EJ 1 dibujar pájaro
     DrawCircle((int)player.x, (int)player.y, 17, RED);
     EndDrawing();
-}
+} 
