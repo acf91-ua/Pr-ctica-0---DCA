@@ -27,8 +27,19 @@ void MainGameState::update(float deltaTime)
     // EJ 1 actualizar posición
     player.y += player.vy * deltaTime;
 
-    if(player.y > 512) player.y = 512;
-    if(player.y < 0) player.y = 0;
+    // Hitbox del pajaro
+    Rectangle playerBB = {
+        player.x - 17,  // esquina superior izquierda
+        player.y - 17,
+        34,             // ancho
+        34              // alto
+    };
+
+    // Si salimos de los límites = Game Over
+    if (player.y > GetScreenHeight() || player.y < 0) {
+        this->state_machine->add_state(std::make_unique<GameOverState>(), true);
+        return;
+    }
 
     // EJ 2
     spawnTimer += deltaTime;
@@ -58,6 +69,14 @@ void MainGameState::update(float deltaTime)
     for (auto &pipe : pipes) {
         pipe.top.x -= PIPE_SPEED * deltaTime;
         pipe.bot.x -= PIPE_SPEED * deltaTime;
+    }
+
+    // Comprobar colisión entre tubos y pajaro
+    for (const auto &pipe : pipes) {
+        if (CheckCollisionRecs(playerBB, pipe.top) || CheckCollisionRecs(playerBB, pipe.bot)) {
+            this->state_machine->add_state(std::make_unique<GameOverState>(), true);
+            return;
+        }
     }
 
     // Delete de tubos

@@ -1,6 +1,8 @@
 #pragma once
-#include <GameState.hpp>
+#include <GameOverState.hpp>
+#include <StateMachine.hpp>
 #include <deque>
+
 extern "C" {
     #include <raylib.h>
 }
@@ -41,7 +43,6 @@ class MainGameState : public GameState
         void pause(){};
         void resume(){};
 
-    
     private:
         char entered_key;
 };
