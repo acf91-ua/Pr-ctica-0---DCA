@@ -7,9 +7,23 @@ MainGameState::MainGameState()
 
 void MainGameState::init()
 {
+    // Cargar sprites
+    birdSprite = LoadTexture("assets/yellowbird-midflap.png");
+    pipeSprite = LoadTexture("assets/pipe-green.png");
+
+    // Definir propiedades del jugador según sprite
     player.x = 200.0f;
     player.y = 200.0f;
     player.vy = 0.0f;
+    player.width = birdSprite.width;
+    player.height = birdSprite.height;
+
+    // Ajustar tuberías según sprite
+    PIPE_W = pipeSprite.width;
+    PIPE_H = pipeSprite.height;
+
+    // Gap entre tuberías
+    PIPE_GAP = player.height * 4.5f;
 }
 
 void MainGameState::handleInput()
@@ -30,7 +44,8 @@ void MainGameState::update(float deltaTime)
 
     // Hitbox del pajaro
     Rectangle playerBB = {
-        player.x - 17, player.y - 17, 34, 34
+        player.x, player.y,
+        (float)player.width, (float)player.height
     };
 
     // Si salimos de los límites = Game Over
@@ -108,12 +123,23 @@ void MainGameState::render()
     DrawText(line2, (GetScreenWidth() - w2) / 2, 50, fontSize, BLACK);
     
     // EJ 1 dibujar pájaro
-    DrawCircle((int)player.x, (int)player.y, 17, RED);
+    DrawTexture(birdSprite, (int)player.x, (int)player.y, WHITE);
 
     // EJ 2 Dibujar tubos
     for (const auto &pipe : pipes) {
-        DrawRectangle((int)pipe.top.x, (int)pipe.top.y, (int)pipe.top.width, (int)pipe.top.height, GREEN);
-        DrawRectangle((int)pipe.bot.x, (int)pipe.bot.y, (int)pipe.bot.width, (int)pipe.bot.height, GREEN);
+        // Recomendación de CHAT GPT utilizar el DrawTexturePro
+        // porque cuando rotaba no coincidia el hitbox de la tubería con el sprite
+        // Tubo superior
+        Rectangle sourceRecTop = { 0, 0, (float)pipeSprite.width, (float)pipeSprite.height };
+        Rectangle destRecTop = { pipe.top.x + PIPE_W/2, pipe.top.y + PIPE_H/2, (float)PIPE_W, (float)PIPE_H };
+        Vector2 originTop = { (float)PIPE_W/2, (float)PIPE_H/2 };
+        DrawTexturePro(pipeSprite, sourceRecTop, destRecTop, originTop, 180.f, WHITE);
+
+        // Tubo inferior
+        Rectangle sourceRecBot = { 0, 0, (float)pipeSprite.width, (float)pipeSprite.height };
+        Rectangle destRecBot = { pipe.bot.x, pipe.bot.y, (float)PIPE_W, (float)PIPE_H };
+        Vector2 originBot = { 0, 0 };
+        DrawTexturePro(pipeSprite, sourceRecBot, destRecBot, originBot, 0.f, WHITE);
     }
 
     std::string scoreText = std::to_string(score);

@@ -11,6 +11,8 @@ struct Bird {
     float x;
     float y;
     float vy;
+    int width;
+    int height;
 };
 
 // EJ 2
@@ -25,19 +27,23 @@ class MainGameState : public GameState
         // EJ 1
         Bird player;
         const float gravity = 500.0f;
+        
+        // Sprites
+        Texture2D birdSprite;
+        Texture2D pipeSprite;
 
         // EJ 2
         std::deque<PipePair> pipes;
-        const float PIPE_W = 32.0f;
-        const float PIPE_H = 320.0f;
-        const float PIPE_SPEED = 150.0f;
-        const float SPAWN_EVERY = 1.5f;
+        float PIPE_W = 32.0f;
+        float PIPE_H = 320.0f;
+        float PIPE_SPEED = 150.0f;
+        float SPAWN_EVERY = 1.5f;
         float spawnTimer = 0.0f;
-        const float PIPE_GAP = 150.0f;
+        float PIPE_GAP = 150.0f;
 
         // EJ 4
         int score = 0;
-
+    
     public:
         MainGameState();
         ~MainGameState() = default;
@@ -46,7 +52,6 @@ class MainGameState : public GameState
         void handleInput() override;
         void update(float deltaTime) override;
         void render() override;
-
         void pause(){};
         void resume(){};       
 };
