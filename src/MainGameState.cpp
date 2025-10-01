@@ -22,8 +22,10 @@ void MainGameState::init()
     PIPE_W = pipeSprite.width;
     PIPE_H = pipeSprite.height;
 
-    // Gap entre tuberías
-    PIPE_GAP = player.height * 4.5f;
+    for(int i = 0; i < 10; i++){
+        digitSprites[i] = LoadTexture(("assets/" + std::to_string(i) + ".png").c_str());
+    }
+
 }
 
 void MainGameState::handleInput()
@@ -142,10 +144,17 @@ void MainGameState::render()
         DrawTexturePro(pipeSprite, sourceRecBot, destRecBot, originBot, 0.f, WHITE);
     }
 
-    std::string scoreText = std::to_string(score);
-    int scoreFont = 30;
-    int scoreWidth = MeasureText(scoreText.c_str(), scoreFont);
-    DrawText(scoreText.c_str(), (GetScreenWidth() - scoreWidth) / 2, 80, scoreFont, BLACK);
-    
+    int scoreCopy = score;
+    int x = 135;
+    if(scoreCopy == 0) {
+        DrawTexture(digitSprites[0], x, 80, WHITE);
+    } else {
+        while(scoreCopy > 0){
+            int digit = scoreCopy % 10;
+            DrawTexture(digitSprites[digit], x, 80, WHITE);
+            scoreCopy /= 10;
+            x -= 20; // ancho del sprite o espacio entre números
+        }
+    }   
     EndDrawing();
 } 

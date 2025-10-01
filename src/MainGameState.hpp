@@ -31,6 +31,7 @@ class MainGameState : public GameState
         // Sprites
         Texture2D birdSprite;
         Texture2D pipeSprite;
+        Texture2D digitSprites[10];
 
         // EJ 2
         std::deque<PipePair> pipes;
