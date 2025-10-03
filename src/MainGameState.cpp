@@ -10,6 +10,10 @@ MainGameState::MainGameState()
 void MainGameState::init()
 {
 
+    backgroundDay = LoadTexture("assets/background-day.png");
+    backgroundNight = LoadTexture("assets/background-night.png");
+    baseTexture = LoadTexture("assets/base.png");
+
     srand(time(nullptr));
 
     int randomNumber = rand() % 3;
@@ -30,7 +34,6 @@ void MainGameState::init()
     
     pipeSprite = LoadTexture("assets/pipe-green.png");
 
-    // Definir propiedades del jugador según sprite
     player.x = 100.0f;
     player.y = 200.0f;
     player.vy = 0.0f;
@@ -44,7 +47,6 @@ void MainGameState::init()
     for(int i = 0; i < 10; i++){
         digitSprites[i] = LoadTexture(("assets/" + std::to_string(i) + ".png").c_str());
     }
-
 }
 
 void MainGameState::handleInput()
@@ -82,7 +84,7 @@ void MainGameState::update(float deltaTime)
         spawnTimer = 0.0f;
 
         int pipe_y_offset_top = GetRandomValue(PIPE_H / 2, GetScreenHeight() / 2);
-        // Ajuste para que me dejase porque me salia un error de de paso de int a float
+        // Ajuste para que me dejase porque me salia un error de paso de int a float
         PipePair newPipe;
         newPipe.top = Rectangle{ 
             (float)GetScreenWidth(), 
@@ -113,7 +115,8 @@ void MainGameState::update(float deltaTime)
             pipe.scored = true;
         }
     }
-
+    
+    // Aumento de dificultad progresivo cada 5 puntos obtenidos con un cap para que no se vuelva loco
     if (score > 0 && score % 5 == 0 && PIPE_GAP >= 80.0f && PIPE_SPEED <= 300.0f) {
         PIPE_GAP = 150.0f - score * 2;
         PIPE_SPEED = 150.0f + score * 5;
@@ -148,6 +151,16 @@ void MainGameState::render()
     DrawText(line1, (GetScreenWidth() - w1) / 2, 20, fontSize, BLACK);
     DrawText(line2, (GetScreenWidth() - w2) / 2, 50, fontSize, BLACK);
     
+    // Ajuste para cambiar entre día y noche cada 10 puntos
+    int backgroundIndex = (score / 10) % 2;
+    if (backgroundIndex == 0) {
+        DrawTexture(backgroundDay, 0, 0, WHITE);
+    } else {
+        DrawTexture(backgroundNight, 0, 0, WHITE);
+    }
+    
+    DrawTexture(baseTexture, 0, GetScreenHeight() - baseTexture.height, WHITE);
+
     // EJ 1 dibujar pájaro
     Texture2D birdSprite;
 
@@ -187,7 +200,7 @@ void MainGameState::render()
             int digit = scoreCopy % 10;
             DrawTexture(digitSprites[digit], x, 80, WHITE);
             scoreCopy /= 10;
-            x -= 20; // ancho del sprite o espacio entre números
+            x -= 20;
         }
     }   
     EndDrawing();

@@ -34,6 +34,9 @@ class MainGameState : public GameState
         Texture2D birdDown;
         Texture2D pipeSprite;
         Texture2D digitSprites[10];
+        Texture2D backgroundDay;
+        Texture2D backgroundNight;
+        Texture2D baseTexture;
 
         // EJ 2
         std::deque<PipePair> pipes;
