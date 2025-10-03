@@ -1,18 +1,31 @@
 #include <MainGameState.hpp>
 #include <iostream>
-
+#include <cstdlib>
+#include <ctime>
+#include <string>
 MainGameState::MainGameState()
 {
 }
 
 void MainGameState::init()
 {
-    // Cargar sprites
-    birdSprite = LoadTexture("assets/yellowbird-midflap.png");
+
+    srand(time(nullptr));
+
+    int randomNumber = rand() % 3;
+
+    if (randomNumber == 0) {
+        birdSprite = LoadTexture("assets/yellowbird-midflap.png");
+    } else if (randomNumber == 1) {
+        birdSprite = LoadTexture("assets/redbird-midflap.png");
+    } else {
+        birdSprite = LoadTexture("assets/bluebird-midflap.png");
+    }
+    
     pipeSprite = LoadTexture("assets/pipe-green.png");
 
     // Definir propiedades del jugador según sprite
-    player.x = 200.0f;
+    player.x = 100.0f;
     player.y = 200.0f;
     player.vy = 0.0f;
     player.width = birdSprite.width;
