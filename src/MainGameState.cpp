@@ -114,6 +114,11 @@ void MainGameState::update(float deltaTime)
         }
     }
 
+    if (score > 0 && score % 5 == 0 && PIPE_GAP >= 80.0f && PIPE_SPEED <= 300.0f) {
+        PIPE_GAP = 150.0f - score * 2;
+        PIPE_SPEED = 150.0f + score * 5;
+    }
+
     // Comprobar colisión entre tubos y pajaro
     for (const auto &pipe : pipes) {
         if (CheckCollisionRecs(playerBB, pipe.top) || CheckCollisionRecs(playerBB, pipe.bot)) {
