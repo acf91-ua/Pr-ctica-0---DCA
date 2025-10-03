@@ -29,7 +29,9 @@ class MainGameState : public GameState
         const float gravity = 500.0f;
         
         // Sprites
-        Texture2D birdSprite;
+        Texture2D birdMid;
+        Texture2D birdUp;
+        Texture2D birdDown;
         Texture2D pipeSprite;
         Texture2D digitSprites[10];
 

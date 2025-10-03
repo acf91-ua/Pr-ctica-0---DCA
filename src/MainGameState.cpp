@@ -15,11 +15,17 @@ void MainGameState::init()
     int randomNumber = rand() % 3;
 
     if (randomNumber == 0) {
-        birdSprite = LoadTexture("assets/yellowbird-midflap.png");
+        birdMid   = LoadTexture("assets/yellowbird-midflap.png");
+        birdUp    = LoadTexture("assets/yellowbird-upflap.png");
+        birdDown  = LoadTexture("assets/yellowbird-downflap.png");
     } else if (randomNumber == 1) {
-        birdSprite = LoadTexture("assets/redbird-midflap.png");
+        birdMid   = LoadTexture("assets/redbird-midflap.png");
+        birdUp    = LoadTexture("assets/redbird-upflap.png");
+        birdDown  = LoadTexture("assets/redbird-downflap.png");
     } else {
-        birdSprite = LoadTexture("assets/bluebird-midflap.png");
+        birdMid   = LoadTexture("assets/bluebird-midflap.png");
+        birdUp    = LoadTexture("assets/bluebird-upflap.png");
+        birdDown  = LoadTexture("assets/bluebird-downflap.png");
     }
     
     pipeSprite = LoadTexture("assets/pipe-green.png");
@@ -28,8 +34,8 @@ void MainGameState::init()
     player.x = 100.0f;
     player.y = 200.0f;
     player.vy = 0.0f;
-    player.width = birdSprite.width;
-    player.height = birdSprite.height;
+    player.width = birdMid.width;
+    player.height = birdMid.height;
 
     // Ajustar tuberías según sprite
     PIPE_W = pipeSprite.width;
@@ -138,6 +144,16 @@ void MainGameState::render()
     DrawText(line2, (GetScreenWidth() - w2) / 2, 50, fontSize, BLACK);
     
     // EJ 1 dibujar pájaro
+    Texture2D birdSprite;
+
+    if (player.vy < -100) {
+        birdSprite = birdUp;       // va subiendo rápido
+    } else if (player.vy > 100) {
+        birdSprite = birdDown;     // va cayendo rápido
+    } else {
+        birdSprite = birdMid;      // estable
+    }
+
     DrawTexture(birdSprite, (int)player.x, (int)player.y, WHITE);
 
     // EJ 2 Dibujar tubos
